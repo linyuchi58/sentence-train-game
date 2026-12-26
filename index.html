@@ -1007,7 +1007,7 @@
                 <div class="quick-paste-box">
                     <h3 style="margin:0 0 8px 0; color:#2980b9;">⚡ 一鍵快貼題庫 <span style="font-size:13px; font-weight:normal; color:#555;">(「正確：」請依句子順序以逗號分隔單字/語詞；「錯誤：」填誘答陷阱字)</span></h3>
                     <div style="background: #fff3cd; color: #856404; padding: 10px 14px; border-left: 5px solid #ffeeba; border-radius: 6px; margin-bottom: 10px; font-size: 14px;">
-                        💡 點 <a href="https://gemini.google.com/gem/1xGeE_rij5N9Ycmymlxzhc6tWkkGG0cqn?usp=sharing" target="_blank" rel="noopener" style="color:#7c3aed;font-weight:900;">✨ AI 出題小幫手</a>（上傳教材或輸入關鍵字），產生題目後整段貼於下方！</div>
+                        💡 點 <a href="https://gemini.google.com/gem/1nFQNfCVtkT_aCMOA8isU7P74eZUAbPPy?usp=sharing" target="_blank" rel="noopener" style="color:#7c3aed;font-weight:900;">✨ 句子接龍題庫產生器</a>（上傳教材或輸入關鍵字），產生題目後整段貼於下方！</div>
                     <textarea id="quick-paste-textarea" placeholder="格式範例：&#10;任務：他每天早上喝牛奶。(注意第三人稱單數)&#10;正確：He, drinks, milk, every, morning.&#10;錯誤：drink, drinking, a milk"></textarea>
                     <div style="display:flex; justify-content:flex-end; margin-top:8px;">
                         <button class="btn-secondary" onclick="processQuickPaste()">📥 解析並填入表格</button>
@@ -6308,8 +6308,8 @@
             };
         })();
     </script>
-<script>window.XCOPY_CFG={repo:"sentence-train-game",name:"句子接龍列車",selfRe:/接龍|列車|word ?express|sentence/i};</script>
-<!-- XCOPY START v1.1 （一鍵複製題庫到其他遊戲；由 Claude 統一維護，請勿手動修改此區塊） -->
+<script>window.XCOPY_CFG={repo:"sentence-train-game",name:"句子接龍列車",selfRe:/接龍|列車|word ?express|sentence/i,gem:"https://gemini.google.com/gem/1nFQNfCVtkT_aCMOA8isU7P74eZUAbPPy?usp=sharing",gemName:"句子接龍列車專用題庫產生器"};</script>
+<!-- XCOPY START v1.2 （一鍵複製題庫到其他遊戲；由 Claude 統一維護，請勿手動修改此區塊） -->
 <style>
 .xc-btn{background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff;border:none;border-radius:10px;font-weight:900;font-size:15px;padding:8px 16px;cursor:pointer;margin:0 0 0 8px;box-shadow:0 3px 0 #4834d4;font-family:inherit}
 .xc-btn:hover{filter:brightness(1.08)}
@@ -6368,8 +6368,8 @@
 </div>
 <script>
 (function () {
-  const XC_VER = '1.1';
-  const GEM_URL = 'https://gemini.google.com/gem/1xGeE_rij5N9Ycmymlxzhc6tWkkGG0cqn?usp=sharing';
+  const XC_VER = '1.2';
+  const GEM_URL = (window.XCOPY_CFG && window.XCOPY_CFG.gem) || 'https://gemini.google.com/gem/1xGeE_rij5N9Ycmymlxzhc6tWkkGG0cqn?usp=sharing';   // 各遊戲可指定專用的出題 GEM
   let saveMode = false, declined = {};
   const HUB_URL = "https://script.google.com/macros/s/AKfycby7-7iDeLAJprJ5tYkvus3POQIYRstH72t6pg_mpR9_TKY6MHoHR7gnfNG3fEOJvLEL/exec";
   const CFG = window.XCOPY_CFG || {};
@@ -6560,7 +6560,7 @@
     let g = panel.querySelector('.xc-gem');
     if (!g) {
       g = document.createElement('div'); g.className = 'xc-gem';
-      g.innerHTML = `<span style="flex:1;min-width:240px">🤖 <b>還沒有題目？</b>點右邊按鈕打開「課堂桌遊題目生成器」，<b>上傳教材（課本照片、講義、PDF）或輸入關鍵字</b>，AI 會產生題目；把產生的題目整段複製，貼到下方「一鍵快貼題庫」就完成了。</span><a class="xc-gem-go" href="${GEM_URL}" target="_blank" rel="noopener">✨ 打開 AI 出題小幫手</a>`;
+      g.innerHTML = `<span style="flex:1;min-width:240px">🤖 <b>還沒有題目？</b>點右邊按鈕打開「${CFG.gemName || '課堂桌遊題目生成器'}」，<b>上傳教材（課本照片、講義、PDF）或輸入關鍵字</b>，AI 會產生題目；把產生的題目整段複製，貼到下方「一鍵快貼題庫」就完成了。</span><a class="xc-gem-go" href="${GEM_URL}" target="_blank" rel="noopener">✨ 打開 AI 出題小幫手</a>`;
       const head = CFG.gemAfterSel ? panel.querySelector(CFG.gemAfterSel) : null;
       if (head && head.parentNode) head.parentNode.insertBefore(g, head.nextSibling); else panel.insertBefore(g, panel.firstChild);
     }
