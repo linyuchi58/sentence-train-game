@@ -975,7 +975,7 @@
                         <label>🏷️ 單元名稱: <input type="text" id="set-title" placeholder="請輸入單元名稱（必填）" value="英語與國語句子重組" style="width:160px;"></label>
                         <label>⏳ 時間(秒): <input type="number" id="set-time" value="90" style="width:60px;"></label>
                         <label>⚡ 輸送帶速度(1-10): <input type="number" id="set-speed" value="5" style="width:55px;"></label>
-                        <label>🌟 初始無敵星: <input type="number" id="set-nitro" value="1" style="width:55px;"></label>
+                        <details class="adv-set" style="display:inline-block; vertical-align:middle;"><summary style="cursor:pointer; font-weight:900; color:#64748b; font-size:13px;">⚙️ 進階設定</summary><label title="🌟 無敵星：清掉車廂裡放錯的字卡">🎁 開場送道具: <input type="number" id="set-nitro" value="0" style="width:55px;"> 個 <span style="font-size:12px; color:#64748b; font-weight:normal;">（🌟 無敵星：清掉車廂裡放錯的字卡；預設 0＝不送）</span></label></details>
                         <label><input type="checkbox" id="set-pause"> 允許暫停 (預設關閉)</label>
                         <label title="街機風效果音＋背景節奏音樂；關掉就是原本的柔和音效"><input type="checkbox" id="set-lively" checked> 🎉 熱鬧音效（含背景音樂）</label>
                         <label><input type="checkbox" id="set-voice" checked> 🔊 雙語語音（念題目、單字與完成的句子）</label>
@@ -1206,7 +1206,7 @@
         function getDefaultParams() {
             return {
                 title: "英語與國語句子重組",
-                time: 90, speed: 5, allowPause: false, enableVoice: true, nitroInit: 1, hitsPerTask: 1,
+                time: 90, speed: 5, allowPause: false, enableVoice: true, nitroInit: 0, hitsPerTask: 1,
                 tasks: [
                     { task: "他每天早上喝牛奶。(注意第三人稱單數)", correct: ["He", "drinks", "milk", "every", "morning."], wrong: ["drink", "drinking", "a milk"] },
                     { task: "她現在正在看電視。(現在進行式)", correct: ["She", "is", "watching", "TV", "now."], wrong: ["watch", "watches", "are"] },
@@ -1752,7 +1752,7 @@
             document.getElementById('set-title').value = params.title || "";
             document.getElementById('set-time').value = params.time;
             document.getElementById('set-speed').value = params.speed;
-            document.getElementById('set-nitro').value = params.nitroInit;
+            document.getElementById('set-nitro').value = params.nitroInit !== undefined ? params.nitroInit : 0;
             document.getElementById('set-pause').checked = !!params.allowPause;
             document.getElementById('set-voice').checked = params.enableVoice !== false;
             document.getElementById('set-lively').checked = params.lively !== false;
@@ -4836,7 +4836,7 @@
             isPaused = false; timeLeft = params.time; timeUsed = 0; score = 0; lastDisplayedScore = 0; correctCount = 0; wrongCount = 0;
             sentencesCompleted = 0;
             combo = 0; maxCombo = 0; currentVehicleIdx = 0;
-            nitroCount = params.nitroInit !== undefined ? Number(params.nitroInit) : 1;
+            nitroCount = params.nitroInit !== undefined ? Number(params.nitroInit) : 0;
             nitroProgress = 0;
             isDashing = 0; dashCooldownTimer = 0; screenShake = 0;
             weaponShortCircuitTimer = 0;
